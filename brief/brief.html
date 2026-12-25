@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Pebblewick project brief</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&family=Rubik:wght@400;600&display=swap">
+<style>
+@page{size:A4;margin:16mm 15mm 17mm}@page:first{margin:0}
+*{box-sizing:border-box}body{margin:0;color:#2b1a2e;font:10.6pt/1.48 Rubik,"Segoe UI",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2{font-family:"Pixelify Sans",sans-serif;font-weight:500;font-variant-ligatures:none;line-height:1.08;margin:0}
+h2{font-size:25pt;color:#0f5a6b;break-before:page;margin-bottom:9pt;break-after:avoid}h3{font-size:13pt;margin:14pt 0 4pt;break-after:avoid}
+p{margin:0 0 7pt}ul,ol{margin:0 0 8pt;padding-left:16pt}li{margin-bottom:3pt}
+img{width:100%;display:block}figure{margin:6pt 0 10pt;break-inside:avoid}figcaption{font-size:9pt;color:#5d4a62;padding-top:3pt}
+table{border-collapse:collapse;width:100%;margin:4pt 0 10pt;font-size:9.4pt;line-height:1.38}th{text-align:left;background:#0f5a6b;color:#fff;font-weight:600}th,td{padding:4.5pt 6pt;vertical-align:top;border-bottom:.6pt solid #c9b9cc}tr{break-inside:avoid}thead{display:table-header-group}
+.cover{height:297mm;background:#0f5a6b;color:#fff;break-after:page;padding-top:26mm}.cover>div{padding:0 18mm}.cover h1{font-size:54pt}.cover p{font-size:14pt;line-height:1.45;max-width:155mm;margin-top:8mm}.cover img{margin:14mm 0}
+.box{background:#ffe8a6;padding:10pt 13pt;margin:8pt 0 11pt;break-inside:avoid}.box p:last-child,.box ul:last-child{margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10pt}.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:6pt;margin:6pt 0 10pt}.sw div{font-size:8.6pt;line-height:1.3}.sw i{display:block;height:34pt;margin-bottom:3pt;border:.5pt solid #0002}
+.post{background:#ffd8cb;padding:9pt 12pt;margin-bottom:8pt;break-inside:avoid;font-family:Georgia,serif}.post b{display:block;margin-top:4pt}.post b:first-child{margin:0}
+pre{background:#f1eaf3;padding:9pt;font:8.6pt/1.45 Consolas,monospace;white-space:pre-wrap;margin:4pt 0 10pt;break-inside:avoid}
+</style></head><body>
+<div class="cover"><div><h1>Pebblewick</h1><p>A tiny pixel town that lives on your Windows desktop and runs without you. Each morning, its newspaper tells you what you missed.</p></div><img src="pictures/01-town-day.png" alt="Pebblewick by day"><div><p>Project brief for design review and new ideas.<br>22 December 2026</p></div></div>
+
+<h2 style="break-before:auto">What this is, and what I need from you</h2>
+<p>This document covers the whole project so far: the idea, the town, the people, the story rules, the look, and where it lives on the desktop. A small working preview exists, and every picture here comes from it or from a mock-up. <b>The real app hasn’t been started.</b></p>
+<div class="box"><p><b>Who does what</b></p><ul><li><b>You (ChatGPT)</b> review the idea, improve the design, and add new ideas, writing and artwork.</li><li><b>Claude</b> takes your design and writes all the code that brings it to life.</li><li><b>I</b> make the final decisions.</li></ul></div>
+<p>Please don’t write app code. The most useful things you can give are clear decisions, finished designs, and content that can go straight into the game. The last page lists exactly what to send back.</p>
+<h3>How we got here</h3>
+<ol><li><b>Volt</b> came first: a pixel dragon that lives on my Windows desktop, walks on windows and the taskbar, evolves and keeps a journal. It’s finished, and I use it.</li><li>I wanted something new that felt as unique and creative as Volt.</li><li>We tried a mystery game played in real Windows files, called The haunted folder. <b>I didn’t like it and dropped it.</b></li><li>We moved to a town that runs without you. A working preview was built, and it was then shown on my own desktop.</li></ol>
+<h3>What is decided, and what is open</h3>
+<table><thead><tr><th>Decided by me</th><th>Proposed, and open to change</th></tr></thead><tbody><tr><td><ul><li>A town that runs without the player</li><li>The player chooses where it lives: strip, window or wallpaper</li><li>It needs amazing design</li><li>Design comes first. Code comes after</li></ul></td><td><ul><li>The name Pebblewick, and the seaside setting</li><li>The ten villagers and their jobs</li><li>The art style and colours</li><li>The newspaper, letters and story rules</li><li>Everything on the “new ideas” page</li></ul></td></tr></tbody></table>
+
+<h2>The idea</h2>
+<p>Ten villagers live in a small seaside town on your PC. They work, gossip, fall in love, hold grudges and make terrible decisions. You can’t control them. You watch, read the paper, and pick favourites.</p>
+<h3>What makes it different</h3>
+<ul><li><b>The stories aren’t written in advance.</b> Simple rules collide and produce them. In one test, Mira came to believe her own wife had stolen the prize goose.</li><li><b>Villagers act on what they believe,</b> which may be wrong. Rumours spread and grow.</li><li><b>They remember.</b> A lost vegetable show can cause a prank weeks later, and the paper will say so.</li><li><b>You have one small power:</b> one unsigned letter a week.</li><li><b>Time passes while you’re away.</b> When you return, the town has moved on and the papers are waiting.</li></ul>
+<h3>How it should feel</h3><p>Cosy, dry and funny, with real feeling underneath. Think of a very serious local newspaper reporting on very silly people. It’s never cruel, and nothing punishes you for being away.</p>
+<h3>A normal day for the player</h3>
+<ol><li>You turn on your PC. The tray icon shows that the morning paper has arrived.</li><li>You read the front page. Yesterday’s argument has become today’s feud.</li><li>You click a villager to see why, and find a grudge from two weeks ago.</li><li>The town carries on while you work. Lights come on at dusk.</li><li>Once a week you send an unsigned letter, then wait to see what goes wrong.</li></ol>
+<figure><img src="pictures/13-town-night.png" alt="Pebblewick at night"><figcaption>Evening in the preview: windows and lamps are lit, and the lighthouse beam sweeps the sky.</figcaption></figure>
+
+<h2>The town</h2>
+<figure><img src="pictures/14-buildings.png" alt="All buildings on two streets"><figcaption>All ten workplaces, drawn on two streets joined by stairs, with the sea below.</figcaption></figure>
+<table><thead><tr><th>Upper street, left to right</th><th>Lower street, left to right</th></tr></thead><tbody><tr><td><ul><li>Goose farm: red barn and white fence</li><li>Herbalist: cottage with a glasshouse</li><li>Town hall: clock tower and flag</li><li>Square: pink tree and fountain</li><li>Newspaper office: brick, flat roof</li><li>Post office: blue, with a red postbox</li><li>Lighthouse: red and white stripes</li></ul></td><td><ul><li>Forge: grey brick, glowing fire</li><li>Inn: the largest building, timber frame</li><li>Stairs to the upper street</li><li>Bakery: striped awning, bread in the window</li><li>Market stall: teal and white awning</li><li>Fisher’s shack: teal wood, yellow door</li><li>Pier, crates and Mira’s sailing boat</li></ul></td></tr></tbody></table>
+<h3>What already moves in the preview</h3>
+<p>Villagers walk to work, lunch, the pier and the inn, and go home to sleep. Small bubbles show a chat, a question, a quarrel, love or a song. The preview also has geese, chimney smoke, a fountain, waves, clouds, rain, storms, sunrise, sunset, stars and a moon.</p>
+<h3>A villager’s day</h3>
+<table><thead><tr><th>Time</th><th>Where they are</th></tr></thead><tbody><tr><td>Early morning</td><td>Asleep at home</td></tr><tr><td>Morning</td><td>At work</td></tr><tr><td>Midday</td><td>Lunch at the market or fountain</td></tr><tr><td>Afternoon</td><td>Back at work. Mira fishes from the pier</td></tr><tr><td>Evening</td><td>Gossip, then the inn. Couples walk together</td></tr><tr><td>Night</td><td>Home. The current thief goes home early and shuts the curtains</td></tr></tbody></table>
+
+<h2>The ten villagers</h2>
+<figure><img src="pictures/02-villager-faces.png" alt="Ten villager portraits"><figcaption>Portraits, 32 × 32 pixels each, enlarged.</figcaption></figure>
+<table><thead><tr><th>Name</th><th>Job and nature</th><th>Prized possession</th><th>How they get revenge</th><th>If they stop working</th></tr></thead><tbody id="people"></tbody></table>
+<figure><img src="pictures/03-villager-walking-sprites.png" alt="Ten walking sprites"><figcaption>Walking sprites, two steps each. They’re about 10 pixels wide and 18 to 21 tall, enlarged here.</figcaption></figure>
+<p>In the full version, each new town could begin with different people. These ten would then be the first town, or examples of the style.</p>
+
+<h2>How the stories happen</h2>
+<p>Every villager has a feeling about every other villager, from −100 to 100. Many feelings also remember their cause, such as “the pie contest, day 28”. Each new day, the rules check what could happen next.</p>
+<table><thead><tr><th>Event</th><th>How it starts</th><th>Where it can lead</th></tr></thead><tbody>
+<tr><td><b>Theft</b></td><td>Someone takes a prized possession, often because of a grudge</td><td>The victim suspects somebody, often wrongly. Rumours, an accusation, then the truth. A wrongly accused villager may get an apology, or resent never getting one</td></tr>
+<tr><td><b>Rumour</b></td><td>An unsolved theft</td><td>More villagers believe it each day, and the tale gets sillier</td></tr>
+<tr><td><b>Romance</b></td><td>Two single villagers like each other</td><td>A slow walk home, a jealous friend, then a wedding or a break-up</td></tr>
+<tr><td><b>Feud</b></td><td>A strong grudge</td><td>Pranks back and forth, until a shared friend sits them on a bench with one sandwich</td></tr>
+<tr><td><b>New life</b></td><td>A villager quits to be a poet, magician, detective, opera singer or philosopher</td><td>The town misses their work, someone complains, and they return after five days</td></tr>
+<tr><td><b>Contest</b></td><td>Every seventh day</td><td>The judge picks the entrant they like best. The loser holds a grudge</td></tr>
+<tr><td><b>Storm</b></td><td>Now and then</td><td>One neighbour helps and another only waves. Both are remembered</td></tr>
+<tr><td><b>Silly law</b></td><td>The mayor bans something</td><td>Someone is fined and resents it. The mayor then breaks the law himself</td></tr></tbody></table>
+<h3>The unsigned letter</h3>
+<p>Once a week, you pick who gets a letter, what it says, and who it names. Proud, sharp and jealous villagers react differently from the others.</p>
+<figure><img src="pictures/12-letter.png" alt="The letter form"><figcaption>The letter form in the preview. It’s plain, and a more charming design would help.</figcaption></figure>
+<table><thead><tr><th>The letter says</th><th>What may happen</th></tr></thead><tbody><tr><td>Someone here admires you</td><td>Flowers and a new closeness, or a very public and embarrassing question</td></tr><tr><td>Someone here needs a friend</td><td>A visit with soup, and a better friendship</td></tr><tr><td>Look in this person’s cellar</td><td>It solves the theft if you named the real thief. If not, an innocent villager is furious</td></tr></tbody></table>
+
+<h2>The newspaper</h2>
+<p>The Pebblewick Post is the heart of the game. Each issue has a lead story with a picture, up to three more stories, the weather and small adverts. Its editor, Agnes, is a villager too.</p>
+<div class="two"><figure><img src="pictures/09-newspaper-day-41.png" alt="Newspaper, day 41"><figcaption>Day 41</figcaption></figure><figure><img src="pictures/10-newspaper-day-42.png" alt="Newspaper, day 42"><figcaption>Day 42</figcaption></figure></div>
+<h3>The goose case, as the preview told it</h3><p>These are lead stories from five days in a row, slightly shortened. The rules produced them. Nobody planned the plot.</p>
+<div class="post"><b>Day 41. Odo’s prize goose is missing</b>It was there at bedtime and gone by breakfast. Odo suspects Tilda, mainly because of her walk.<b>Day 42. Storm takes Tilda’s roof as far as the pier</b>Mira was there before the rain stopped, holding a ladder. Wick watched from a window and waved.<b>Day 43. 6 villagers now blame Tilda</b>The latest version of the story is that Tilda was seen carrying something goose-shaped. Three people swear to it. None of them were there.<b>Day 44. Odo accuses Tilda in front of everyone</b>Tilda denies taking the prize goose and says Odo has “the manners of a wet sock”.<b>Day 45. 7 villagers now blame Tilda</b>The latest version of the story is that Tilda owns a whole room of stolen things.</div>
+<h3>Writing style</h3><ul><li>Serious reporting of ridiculous events. The paper never admits that it’s joking.</li><li>Short sentences. The last one often carries the joke.</li><li>Specific objects are funnier than general ones: a ladder, a haddock, one sandwich.</li><li>Stories mention real past causes, so the town feels as if it remembers.</li><li>No cruelty, modern slang, or jokes about real people.</li></ul>
+
+<h2 style="break-before:auto;margin-top:20pt">Looking closer at a villager</h2>
+<div class="two"><figure><img src="pictures/11-villager-panel.png" alt="Villager panel"></figure><div><p>Click a villager in the town, or a portrait, to see:</p><ul><li>their job, nature and partner</li><li>who they’re closest to, and why</li><li>who they like least, and why</li><li>who they think committed the current theft</li><li>what has happened to them lately</li></ul><p>The panel never says whether a belief is true.</p><p><b>What could be better:</b> it’s useful, but it looks more like a settings page than part of a charming town. It could become a scrapbook, a gossip file or a page from the town register.</p></div></div>
+
+<h2>The player chooses where the town lives</h2>
+<p>This is decided. The app offers all three places, and the player can switch at any time. It’s the same town in each: the same day, the same people and the same newspaper.</p>
+<h3>Strip above the taskbar</h3><p>All ten workplaces stand in one row, with the desktop visible behind the roofs. The tallest building reaches about 230 pixels above the taskbar.</p>
+<figure><img src="strip-day-crop.png" alt="Strip by day"></figure><figure><img src="strip-night-crop.png" alt="Strip at night"><figcaption>The bottom of a 1920 × 1080 screen, by day and at night. Pictures 04 and 05 show the full screen.</figcaption></figure>
+<h3>Live wallpaper</h3><p>The whole town fills the screen behind the desktop icons, and changes from day to night.</p>
+<div class="two"><figure><img src="pictures/07-wallpaper-day.png" alt="Wallpaper by day"></figure><figure><img src="pictures/08-wallpaper-night.png" alt="Wallpaper at night"></figure></div>
+<h3>Normal window</h3><p>This has everything: the town, newspaper, villagers and letters.</p>
+<figure><img src="pictures/06-window.png" alt="Pebblewick in a window"></figure>
+<p>The blue dragon in these pictures is Volt, my existing desktop pet. My desktop icons have been removed for privacy. Real desktops have icons, often on the left.</p>
+<h3>Proposed way to choose</h3>
+<table><thead><tr><th>Part</th><th>Proposal</th></tr></thead><tbody><tr><td>First start</td><td>Three large pictures: strip, window and wallpaper. The player picks one and the town moves in</td></tr><tr><td>Changing it later</td><td>Right-click the tray icon, or open Settings</td></tr><tr><td>Opening the paper</td><td>Clicking the strip or the tray icon opens the full window, whichever place is chosen</td></tr><tr><td>Strip options</td><td>Size, left, right or full width, in front of or behind windows, and a quick hide key</td></tr><tr><td>Wallpaper options</td><td>Move the town away from desktop icons, and pause during full-screen games</td></tr><tr><td>For every choice</td><td>Sound, start with Windows, notifications, and reduced motion</td></tr></tbody></table>
+
+<h2>The look</h2>
+<p>It’s crisp pixel art with solid colours, warm buildings and a cool sea. By day it feels like a holiday postcard. At night, the yellow windows carry the picture.</p>
+<h3>Main colours</h3><div class="sw" id="sw"></div>
+<h3>Lettering</h3><ul><li><b>Pixelify Sans</b> for the town’s name and headings</li><li><b>Old Standard TT</b> for the newspaper</li><li><b>Rubik</b> for buttons and normal text</li></ul>
+<h3>Rules for the artwork</h3>
+<table><thead><tr><th>Item</th><th>Size at original scale</th></tr></thead><tbody><tr><td>Whole town scene</td><td>640 × 270 pixels, extended at the sides on wide screens</td></tr><tr><td>Strip</td><td>760 × 120 pixels, shown at 2×</td></tr><tr><td>Wallpaper</td><td>640 × 360 pixels, shown at 3× on a 1920 × 1080 screen</td></tr><tr><td>Portrait</td><td>32 × 32 pixels</td></tr><tr><td>Walking villager</td><td>About 10 × 21 pixels, two steps per direction. More frames are welcome</td></tr><tr><td>Buildings</td><td>About 50 to 90 wide and 45 to 105 tall</td></tr></tbody></table>
+<ul><li>Enlarge by whole numbers only: 2×, 3× or 4×. Anything else makes pixel art blurry or uneven.</li><li>No soft edges, blur or smooth gradients. Use a small set of colours for each object.</li><li>Light comes from the left. The right side of each object is darker.</li><li>Each villager needs a clear shape, such as a hat, hair or coat, that’s easy to recognise at a tiny size.</li><li>Don’t copy characters or art from existing games.</li></ul>
+
+<h2>What works today, and what doesn’t yet</h2>
+<div class="two"><div><h3>Working in the preview</h3><ul><li>All eight kinds of event</li><li>Relationships, memories and rumours</li><li>A new paper every town day, plus old issues</li><li>Letters and their results</li><li>Day, night and weather</li><li>Skipping ahead by a day or a week</li><li>300 test towns, each run for 120 days without errors</li></ul></div><div><h3>Not built yet</h3><ul><li>The Windows app itself</li><li>A saved town, and catching up after time away</li><li>Real strip and wallpaper modes. The pictures are mock-ups</li><li>Settings and the first-start screen</li><li>Sound and music</li><li>Seasons, newcomers and different towns</li></ul></div></div>
+<h3>Weak spots to fix</h3>
+<ul><li><b>Repetition.</b> There are only 8 kinds of event, 12 small filler stories and one prank per villager. This is the biggest problem.</li><li><b>Quiet days.</b> Some papers have only filler stories.</li><li><b>Shallow homes.</b> We never see inside a building or learn a secret.</li><li><b>Stories aren’t shown in the street.</b> The paper says a roof blew away, but the building looks unchanged. A missing goose isn’t missing from the farm.</li><li><b>Weddings happen, then little follows.</b></li><li><b>The strip is only a street.</b> It doesn’t yet show that something important is happening.</li></ul>
+<h3>Limits for the real app</h3>
+<ul><li>Windows 11 first. My screen is 1920 × 1080 at 125% scaling.</li><li>Works offline, with no account and no AI service. The stories come from rules and written text.</li><li>It must stay light, because it may run all day beside other programs and games.</li><li>It never reads the player’s files or watches what they do.</li><li>It should work alongside Volt without needing it.</li></ul>
+
+<h2>Questions and new ideas</h2>
+<h3>Questions I’d like your opinion on</h3>
+<ol><li>Should one town day equal one real day? That makes the morning paper special, but the story moves slowly. The preview takes about two and a half minutes per day.</li><li>How can the town show its big stories without the player opening the paper?</li><li>Is one letter a week the right amount of power?</li><li>Should villagers ever leave, grow old or die? Or should Pebblewick stay gentle and timeless?</li><li>What makes somebody still care on day 100?</li><li>What should the strip, window and wallpaper each do best?</li><li>Is Pebblewick the right name?</li></ol>
+<h3>Starter ideas. Improve them, replace them or throw them out</h3>
+<ul><li>Damage and changes stay visible: a missing roof, a wedding arch, a “wanted” poster, a goose on the wrong side of town.</li><li>Seasons and festivals, with snow, a harvest and a lantern night.</li><li>Look inside houses through lit windows at night.</li><li>A town museum that keeps the best front pages, stolen objects and wedding photos.</li><li>Letters to the editor, written by villagers who disagree with yesterday’s paper.</li><li>A stranger arrives by boat and may stay.</li><li>Volt visits as a rare “dragon sighting” that only half the town believes.</li><li>Save a front page as a picture to share with friends.</li></ul>
+
+<h2>What to send back</h2>
+<p>Claude will build from your answer, so please be specific. When two choices are possible, pick one and say why.</p>
+<table><thead><tr><th>Part</th><th>What I need</th></tr></thead><tbody>
+<tr><td><b>1. Honest review</b></td><td>What’s strong, what’s weak, what’s missing and what to cut. Please don’t just be polite</td></tr>
+<tr><td><b>2. New ideas</b></td><td>At least 15, then your best 5. For each: what the player sees, why it’s fun, and whether it belongs in version 1 or later</td></tr>
+<tr><td><b>3. Final feature list</b></td><td>Version 1, later, and never</td></tr>
+<tr><td><b>4. Screen designs</b></td><td>First start, strip, window, wallpaper, newspaper, villager page, letter, tray menu and settings. Give a picture and a written layout for each, with sizes, colours, exact button words, and what happens on click</td></tr>
+<tr><td><b>5. Art direction</b></td><td>Final colours as hex codes, style rules, and pictures of buildings, villagers, props, seasons and weather</td></tr>
+<tr><td><b>6. Villagers</b></td><td>For each: look, nature, secret, wish, fear, habit, three pranks, and how they speak</td></tr>
+<tr><td><b>7. Events</b></td><td>At least 40 new events in the format shown below</td></tr>
+<tr><td><b>8. Newspaper text</b></td><td>At least 60 small stories and 40 adverts in the same dry voice</td></tr>
+<tr><td><b>9. Sound</b></td><td>A list of sounds, when each one plays, and the mood of the music</td></tr></tbody></table>
+<h3>About pictures</h3><p>Generated pixel art often has uneven pixels and soft edges, so Claude will probably redraw it cleanly. Treat pictures as the design to follow. For every picture, also write down the sizes, colours and important details. Use a plain background, and put one object or one clear set in each picture.</p>
+<h3>Format for new events</h3>
+<pre>Name: The borrowed ladder
+Can happen when: a storm was in the last 5 days, and A likes B less than -20
+People: A (borrower), B (owner)
+What happens: A borrows B's ladder and doesn't return it
+Seen in the town: the ladder leans against A's house until it's returned
+Headline (3 versions): "{A} still has ladder" / ...
+Story (3 versions): "{B} lent {A} a ladder on Tuesday. It is now Sunday. ..." / ...
+Feelings: B to A -15, because of "the ladder"
+What can follow: feud, or an apology after 4 days
+How rare: common / sometimes / rare</pre>
+<p>Use {A}, {B} and {C} for names. Don’t assume he, she or they, because any villager could take any part.</p>
+<div class="box"><p><b>The test for every idea:</b> would it make someone smile, wonder what happens tomorrow, or tell a friend?</p></div>
+<script src="../preview/sim.js"></script><script>
+document.getElementById('people').innerHTML=IDS.map(i=>{const p=PEOPLE[i];return`<tr><td><b>${p.f}</b></td><td>${cap(p.t)} ${p.job}</td><td>${cap(p.item)}</td><td>${cap(p.prank.replace(/\bB’s\b/g,'the victim’s').replace(/\bB\b/g,'the victim'))}</td><td>${p.lost}</td></tr>`}).join('');
+document.getElementById('sw').innerHTML=[['Sea','#0f5a6b'],['Water','#2a93a5'],['Day sky','#58b4e2'],['Night','#141c4c'],['Hills','#7fc08a'],['Red roofs','#d9563f'],['Inn plum','#a63d57'],['Stone','#8d7f98'],['Sand street','#f6d9b4'],['Window light','#ffdf80'],['Newsprint','#ffd8cb'],['Ink','#2b1a2e'],['Letter coral','#ff9a7d'],['Button red','#d8412b'],['Sun yellow','#ffd35c']].map(([n,c])=>`<div><i style="background:${c}"></i>${n}<br>${c}</div>`).join('');
+</script></body></html>

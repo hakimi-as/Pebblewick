@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset="utf-8"><style>body{margin:0;background:#fff;font:600 20px "Segoe UI",sans-serif;color:#2b1a2e}canvas{image-rendering:pixelated;display:block}section{box-sizing:border-box;width:1600px;padding:24px;background:#cfe9ec}.g{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}.g div{text-align:center}.g canvas{margin:auto}</style>
+<section id="faces"><div class="g"></div></section><section id="walkers"><div class="g"></div></section><section id="homes"><canvas width="640" height="176" style="width:1280px;height:352px;margin:auto"></canvas></section>
+<script src="../preview/sim.js"></script><script src="../preview/art.js"></script><script>
+const add=(s,w,h,k,t,f)=>{const d=document.createElement('div'),c=document.createElement('canvas');c.width=w;c.height=h;c.style.cssText=`width:${w*k}px;height:${h*k}px`;f(c.getContext('2d'));d.append(c,t);document.querySelector(s+' .g').append(d)};
+for(const i of IDS){add('#faces',32,32,8,PEOPLE[i].f,g=>portrait(g,i,'#8fd0d8',1));add('#walkers',40,26,7,PEOPLE[i].n,g=>{person(g,i,11,25,0,1);person(g,i,29,25,1,-1)})}
+const g=document.querySelector('#homes canvas').getContext('2d');g.translate(0,-44);town(g);
+</script>

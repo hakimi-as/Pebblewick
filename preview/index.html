@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pebblewick</title>
+<meta name="claude:search" content="Pebblewick is a preview of a cosy pixel-art town simulation that runs by itself. Watch ten villagers walk, work, gossip, feud and fall in love in a seaside town with day and night, read the daily newspaper written from what they did, pick a villager to see their friends and grudges, send one unsigned letter, or skip ahead a day or a week. A life sim, ant farm or idle town game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;600&display=swap">
+<style>
+:root,:root[data-theme]{color-scheme:light;--sea:#0f5a6b;--deep:#0a4250;--news:#ffd8cb;--ink:#2b1a2e;--sun:#ffd35c;--red:#d8412b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:#fff;font:16px/1.5 Rubik,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1,h2,.px{font-family:"Pixelify Sans",Rubik,sans-serif;font-weight:500;line-height:1.05;font-variant-ligatures:none}
+button,select{font:600 16px Rubik,"Segoe UI",sans-serif;min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#stage{position:relative;overflow:hidden;background:#5cbce6}
+#town{display:block;image-rendering:pixelated;touch-action:pan-y;cursor:grab}
+#top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;gap:12px;padding:16px max(2.5vw,16px);pointer-events:none;color:var(--ink)}
+#top>*{background:#fff6ea;padding:9px 16px 10px;box-shadow:inset 0 0 0 3px #fff6ea,inset 0 0 0 5px #c98a5e,0 5px 0 #7c4b3c;align-self:start}
+h1{font-size:clamp(24px,3.4vw,40px)}#clock{font:600 clamp(15px,1.7vw,20px)/1.3 Rubik,sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+#tag{position:absolute;left:0;top:0;pointer-events:none;background:var(--ink);padding:5px 11px;font-size:14px;max-width:230px;line-height:1.3}
+#ctl{display:flex;flex-wrap:wrap;gap:8px;padding:14px max(2.5vw,16px);background:var(--deep)}
+.b{border:0;padding:0 16px;color:var(--ink);background:#fff6ea;box-shadow:0 4px 0 #c98a5e}.b:hover{background:#fff}.b:active{transform:translateY(3px);box-shadow:0 1px 0 #c98a5e}
+.b[aria-pressed=true]{background:var(--sun)}.b.go{background:var(--red);color:#fff;box-shadow:0 4px 0 #86221a}.b.go:hover{background:#c63622}.b:disabled{opacity:.5;cursor:default}
+#ctl .gap{flex:1}
+main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);max-width:1360px;margin:auto;padding:36px max(2.5vw,16px) 56px;align-items:start}
+/* newspaper */
+#paper{background:var(--news);color:var(--ink);font:17px/1.42 "Old Standard TT",Georgia,serif;padding:clamp(16px,2.4vw,34px);box-shadow:7px 7px 0 #f1b9a8,14px 14px 0 var(--deep)}
+#paper h2{font:700 clamp(33px,5vw,62px)/1 "Old Standard TT",Georgia,serif;text-align:center;letter-spacing:-.02em}
+.date{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;border-block:3px double var(--ink);margin:10px 0 18px;padding:5px 0;font-size:15px}
+.lead{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;padding-bottom:18px;border-bottom:1px solid var(--ink)}
+.lead h3{font-size:clamp(28px,3.4vw,44px);line-height:1.02;margin-bottom:10px;text-wrap:balance}
+.lead canvas{width:100%;image-rendering:pixelated;display:block}.lead i{font-size:15px;display:block;padding-top:4px}
+.rest{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px;padding-top:16px}.rest h3{font-size:21px;line-height:1.1;margin-bottom:6px}
+.ads{border:1px solid var(--ink);padding:10px 12px;font-size:16px;margin-top:18px}.ads p+p{margin-top:4px}
+.pg{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;align-items:center}
+/* people */
+aside{display:grid;gap:30px}aside h2,#fin h2{font-size:28px;margin-bottom:12px}
+#who{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#who button{border:0;padding:0;background:#8fd0d8;line-height:0;aspect-ratio:1;box-shadow:0 0 0 3px var(--deep)}#who button[aria-pressed=true]{background:var(--sun);box-shadow:0 0 0 3px #fff}
+#who canvas,#face{width:100%;image-rendering:pixelated}
+#me{display:grid;gap:14px;margin-top:18px}#me h3{font-variant-ligatures:none;font:500 28px/1 "Pixelify Sans",sans-serif}
+.rel{display:grid;gap:8px}.rel div{display:grid;gap:3px}.rel span{color:#cdeef0;font-size:15px}
+.meter{height:10px;background:var(--deep);position:relative}.meter i{position:absolute;top:0;bottom:0}
+#me ul{padding:0;list-style:none;display:grid;gap:5px}#me li{display:grid;grid-template-columns:62px 1fr;gap:8px}#me li b{color:var(--sun);font-weight:600}
+form{background:#ff9a7d;color:var(--ink);padding:20px;display:grid;gap:12px;position:relative}
+form h2{margin:0}form label{display:grid;gap:4px;font-weight:600;font-size:15px}
+select{width:100%;border:2px solid var(--ink);background:#fff6ea;color:var(--ink);padding:0 10px;font-weight:400}
+#fin{background:var(--sun);color:var(--ink)}#fin>div{max-width:1360px;margin:auto;padding:44px max(2.5vw,16px) 56px}
+.cols h3{font-variant-ligatures:none}#mail{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));align-items:end}#mail>h2,#mail>p{grid-column:1/-1}#mail .b{justify-self:start}
+#fin h2{font-size:clamp(28px,3.6vw,42px);max-width:24ch;margin-bottom:22px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px 40px}.cols h3{font:500 23px/1.1 "Pixelify Sans",sans-serif;margin-bottom:6px}
+@media(max-width:940px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.lead{grid-template-columns:1fr}.lead canvas{order:-1}#top{padding:10px}#ctl .gap{display:none}#ctl .b{flex:1 1 auto;padding:0 10px}}
+</style></head><body>
+<div id="stage"><canvas id="town" role="img" aria-label="Pebblewick, a small pixel-art seaside town. Villagers walk between their homes and jobs."></canvas>
+<div id="top"><h1>Pebblewick</h1><div id="clock" class="px"></div></div><div id="tag"></div></div>
+<div id="ctl"><button class="b" id="s0">Pause</button><button class="b" id="s1">Normal</button><button class="b" id="s4">Fast</button><span class="gap"></span><button class="b" id="week">Go away for a week</button><button class="b go" id="next">Get tomorrow’s paper</button></div>
+<main>
+<section aria-label="Newspaper"><div id="paper"></div><div class="pg"><button class="b" id="old">Older paper</button><button class="b" id="new">Newer paper</button><span id="away" role="status"></span></div></section>
+<aside>
+<section><h2>The villagers</h2><div id="who"></div><div id="me"></div></section>
+</aside>
+<form id="mail"><h2>One unsigned letter</h2><p>You can send one a week. What they do about it is up to them.</p>
+<label>Send it to<select id="to"></select></label>
+<label>It says<select id="kind"><option value="admire">“Someone here admires you.” It names…</option><option value="kind">“Someone here needs a friend.” It names…</option><option value="blame">“Look in this person’s cellar.” It names…</option></select></label>
+<label>The name in the letter<select id="about"></select></label>
+<button class="b go" id="post">Post the letter</button><p id="msg" role="status"></p></form>
+</main>
+<section id="fin"><div><h2>What the finished version would add</h2><div class="cols">
+<div><h3>It lives on your desktop</h3><p>Pebblewick opens as its own app, in a window or as a strip above the taskbar. Your town is saved, and time passes while your PC is off.</p></div>
+<div><h3>Your own town</h3><p>Every town starts with different people, friendships and secrets. No two players read the same paper.</p></div>
+<div><h3>Seasons and a longer memory</h3><p>Snow, harvest and festivals. Newcomers arrive, families grow, and old feuds become town legends.</p></div>
+<div><h3>Sound</h3><p>Gulls, rain, the forge, the clock, and music that softens at night.</p></div>
+</div><p style="margin-top:26px;max-width:68ch">In this preview, the town’s events and papers come from working story rules. They aren’t prewritten days. The town isn’t saved here, so it starts again when you reload.</p></div></section>
+<script src="sim.js"></script><script src="art.js"></script>
+<script>{
+const $=i=>document.getElementById(i),cv=$('town'),g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let S,hour=16.4,speed=calm?0:1,sel='mira',view=0,A={},clouds=[],cam=0,W=640,sc=2,ox=0,frame=0,geese=[0,1,2,3].map(i=>({x:82+i*8,d:1}));
+// the unmoving town is drawn once
+const base=document.createElement('canvas');base.width=1480;base.height=WH;{const b=base.getContext('2d');b.translate(420,0);town(b)}
+const dusk=document.createElement('canvas');dusk.width=1480;dusk.height=WH;{const b=dusk.getContext('2d');b.drawImage(base,0,0);b.globalCompositeOperation='source-in';b.fillStyle='#141c4c';b.fillRect(0,0,1480,WH)}
+const jr=Math.random;
+for(let i=0;i<7;i++)clouds.push({x:jr()*1000-150,y:12+jr()*42,w:26+jr()*36,v:.6+jr()});
+const at=p=>PLACE[p];
+function path(a,x,y){const q=[];if(a.y!=y)y==LOW?q.push(STA,STB):q.push(STB,STA);q.push([x,y]);a.q=q.map(p=>[...p])}
+const inside=a=>a.in&&!a.q.length;
+function plan(id,h){ // where a villager wants to be: place, status, indoors
+ const off=S.off?.x==id,sp=S.wed.find(w=>w.includes(id))?.find(x=>x!=id),l=S.love?.p.includes(id)?S.love.p.find(x=>x!=id):null,n=IDS.indexOf(id),t=h+((n*37)%10)/14;
+ if(t<6.6||t>22.4)return[id,'Asleep at home',1];
+ if(t<12)return off?['square','Trying to be a '+HOBBIES[S.off.h][0],0]:[id,'Working as '+(id=='quill'?'the mayor':'the '+PEOPLE[id].job),0];
+ if(t<13.4)return n%2?['market','Buying lunch at the market',0]:['square','Having lunch by the fountain',0];
+ if(t<17.3)return off?['pier','Being a '+HOBBIES[S.off.h][0]+' at the sea',0]:[id=='mira'?'pier':id,id=='mira'?'Fishing from the pier':id=='pim'?'Sorting parcels':'Back at work',0];
+ if(l)return['pier','Watching the sea with '+PEOPLE[l].n,0];
+ if(sp)return[n%2?'square':'market','Out for a walk with '+PEOPLE[sp].n,0].map((v,i)=>i?v:['odo','bram','mira','sorrel'].includes(id)||['odo','bram','mira','sorrel'].includes(sp)?'square':'market');
+ if(S.crime?.c==id&&t>20.5)return[id,'At home, with the curtains shut',1];
+ return t<19.6?[['square','tilda','market'][(n+S.day)%3],'Catching up on gossip',0]:['tilda','At the inn',0]}
+function place(now){for(const id of IDS){const[p,st,i]=plan(id,hour),a=A[id]||(A[id]={x:0,y:0,q:[],f:0,d:1,e:null,t:0,sp:.8+IDS.indexOf(id)*.03});
+ const changed=a.p!=p||a.in!=i;a.st=st;if(!changed&&!now)continue;a.p=p;a.in=i;const n=IDS.indexOf(id),[x,y]=at(p),o=p==id?0:(n-4.5)*(p=='pier'?6:7);
+ if(now){a.x=x+o;a.y=y;a.q=[]}else path(a,x+o,y)}}
+let talkAt=0;
+function step(dt){ // dt in town minutes
+ hour+=dt/60;if(hour>=24)hour-=24;
+ const was=step.h??hour;step.h=hour;if(was<6&&hour>=6){const latest=view==S.papers.length-1;dayPasses(S);if(latest)view=S.papers.length-1;else view=Math.min(view,S.papers.length-1);ui()}
+ place();
+ for(const id of IDS){const a=A[id];if(a.q.length){let m=dt*1.15*a.sp;while(m>0&&a.q.length){const[tx,ty]=a.q[0],dx=tx-a.x,dy=ty-a.y,l=Math.hypot(dx,dy);if(Math.abs(dx)>.3)a.d=dx>0?1:-1;if(l<=m){a.x=tx;a.y=ty;a.q.shift();m-=l}else{a.x+=dx/l*m;a.y+=dy/l*m;m=0}}a.f+=dt*.35}
+  else if(!a.in&&Math.random()<dt*.012){const[x,y]=at(a.p);a.q=[[x+(Math.random()-.5)*(a.p==id?34:74),y]]}
+  if(a.t>0&&(a.t-=dt)<=0)a.e=null}
+ talkAt-=dt;if(talkAt<0){talkAt=14;const o=[...IDS].sort(()=>Math.random()-.5);let k=0;for(const a of o)for(const b of o){const p=A[a],q=A[b];if(a<b&&k<2&&!p.in&&!q.in&&!p.e&&!q.e&&p.y==q.y&&Math.abs(p.x-q.x)<16){const r=mutual(S,a,b);p.e=r>45||S.love?.p.includes(a)&&S.love.p.includes(b)?'love':r<-28?'mad':S.crime?'ask':'talk';q.e=p.e=='ask'?'talk':p.e;p.t=q.t=16;p.d=p.x<q.x?1:-1;q.d=-p.d;k++}}
+  for(const id of IDS)if(S.off?.x==id&&!A[id].in&&!A[id].e){A[id].e='note';A[id].t=14}}
+}
+function draw(t){
+ const sk=skyAt(hour,S.wx),fr=calm&&!speed?0:t/1000;ox=W>=640?Math.floor((W-640)/2):-Math.round(cam);
+ for(let i=0;i<14;i++)R(g,mix(sk.top,sk.low,i/13),0,i*10,W,10);
+ if(sk.dark>.3)for(let i=0;i<70;i++)R(g,i%5?'#dfe6ff':'#fff',(Math.sin(i*127.1)*43758.5%1+1)%1*W,(Math.sin(i*311.7)*24634.6%1+1)%1*86,1,1);
+ const day=hour>5.5&&hour<20,u=day?(hour-5.5)/14.5:((hour+4)%24)/9.5,sx=W*(.06+.88*u),sy=96-80*Math.sin(Math.PI*Math.min(1,u)),c=day?'#fff0a8':'#f3efff';
+ if(S.wx=='clear'||S.wx=='cloudy'){R(g,c,sx-6,sy-8,12,16);R(g,c,sx-8,sy-6,16,12);if(!day){R(g,'#cfcbe8',sx-3,sy-4,3,3);R(g,'#cfcbe8',sx+2,sy+1,2,2)}}
+ const cc=mix('#ffffff',sk.top,Math.min(.85,(S.wx=='clear'?.12:.35)+sk.dark)),n=S.wx=='clear'?4:7;for(let i=0;i<n;i++){const k=clouds[i],x=((k.x+fr*k.v)%(W+120))-60;R(g,mix(cc,sk.low,.4),x,k.y+5,k.w,4);R(g,cc,x,k.y,k.w,6);R(g,cc,x+6,k.y-5,k.w*.5,6);R(g,cc,x+k.w*.4,k.y-3,k.w*.42,5)}
+ if(sk.dark>.2&&S.off?.x!='wick'){const an=Math.sin(fr*.45),d=an>0?1:-1;for(let i=0;i<460;i+=4){g.globalAlpha=.42*Math.abs(an)*(1-i/460);const h=3+Math.round(i*.055)*2;R(g,'#fff3b0',604+ox+d*i,UP-87-h/2-Math.round(i*.06),4,h)}g.globalAlpha=1}
+ g.drawImage(base,ox-420,0);if(sk.dark>.01){g.globalAlpha=sk.dark;g.drawImage(dusk,ox-420,0);g.globalAlpha=1}NIGHT=sk.dark;
+ // sea
+ R(g,'#2a93a5',0,226,W,44);R(g,'#1f7f94',0,244,W,26);R(g,'#0f5a6b',0,262,W,8);for(let i=0;i<W/5;i++){const y=229+(i*31)%34,x=((i*83+fr*(3+i%4))%(W+20))-10;R(g,i%6?'#54b9c2':'#c8f3ee',x,y,5+(i%4)*2,1)}
+ g.save();g.translate(ox,0);
+ R(g,'#6b4338',530,226,0,0);for(let x=534;x<642;x+=18){R(g,'#6b4338',x,214,4,22);R(g,'#c8f3ee',x-1,236,6,1)}
+ const by=Math.round(Math.sin(fr*1.3)*1.4)+236;for(let i=0;i<9;i++)R(g,i<3?'#fff6ea':'#d8412b',424+i,by+i,62-i*2,1);R(g,'#6b4338',452,by-32,2,32);for(let i=0;i<24;i++)R(g,'#fff6ea',455,by-30+i,2+i*.8,1);R(g,'#f2b52e',446,by-34,7,4);
+ NIGHT=sk.dark*.8;
+ // smoke, fountain, geese
+ for(const[x,y,on]of[[126,112,1],[342,132,hour>4&&hour<15],[64,132,hour>7&&hour<18]])if(on)for(let i=0;i<4;i++){const k=(fr*.35+i/4)%1;g.globalAlpha=.6*(1-k);R(g,'#fff',x+Math.sin(k*5+x)*4,y-k*26,3+k*5,3+k*4)}g.globalAlpha=1;
+ for(let i=0;i<4;i++){const k=(fr*.9+i/4)%1;R(g,'#dff8fa',385+(i%2?1:-1)*k*8,UP-18+k*k*10-Math.sin(k*3)*3,1,2)}
+ geese.forEach((o,i)=>{if(speed){o.x+=o.d*.05;if(o.x>112||o.x<72)o.d*=-1;if(jr()<.004)o.d*=-1}goose(g,o.x,UP+4+(i%2),Math.floor(fr*3+i),o.d)});
+ const vis=IDS.filter(i=>!inside(A[i])).sort((a,b)=>(a==sel)-(b==sel));for(const id of vis){const a=A[id];person(g,id,a.x,a.y+4,a.q.length?Math.floor(a.f):0,a.d,id==sel)}
+ // lights come on
+ NIGHT=0;const lit=sk.dark>.2;if(lit){for(const[x,y,w,h,on]of WINS){if(!on&&hour>1&&hour<5&&(x*7)%5)continue;R(g,'#ffdf80',x,y,w,h);R(g,'#fff6c8',x+1,y+1,w-2,Math.max(1,h/3));g.globalAlpha=.13;R(g,'#ffc45c',x-4,y-3,w+8,h+7);R(g,'#ffc45c',x-9,y-1,w+18,h+4);g.globalAlpha=1;if(on&&y>160)for(let i=0;i<6;i++){g.globalAlpha=.35;R(g,'#ffdf80',x-2+(i%2)*3,228+i*5,8-i,1);g.globalAlpha=1}}}
+ for(const id of vis)if(A[id].e)emote(g,A[id].e,A[id].x,A[id].y+2);g.restore();
+ if(S.wx=='rain'||S.wx=='storm'){g.globalAlpha=.55;for(let i=0;i<W/(S.wx=='storm'?3:6);i++){const y=(i*67+fr*260)%270,x=(i*41-y*.25+W)%W;R(g,'#d8ecff',x,y,1,6)}g.globalAlpha=1}
+ const a=A[sel],tx=(a.x+ox)*sc/dpr(),ty=(a.y-34)*sc/dpr(),tag=$('tag'),hid=tx<0||tx>innerWidth;tag.style.display=hid?'none':'';if(!hid){const w=tag.offsetWidth;tag.style.transform=`translate(${Math.round(Math.max(6,Math.min($('stage').clientWidth-w-6,tx-w/2)))}px,${Math.round(ty-tag.offsetHeight)}px)`}
+ const txt=PEOPLE[sel].n+': '+a.st[0].toLowerCase()+a.st.slice(1);if(tag.textContent!=txt)tag.textContent=txt;
+ const m=Math.floor(hour*6)*10,hh=Math.floor(m/60),s=`Day ${S.day}, ${(hh+11)%12+1}:${String(m%60).padStart(2,'0')} ${hh<12?'am':'pm'}`;if($('clock').textContent!=s)$('clock').textContent=s;
+}
+const dpr=()=>devicePixelRatio||1;
+function size(){const w=$('stage').clientWidth,want=Math.max(350,Math.min(620,innerHeight*.66));sc=Math.max(1,Math.round(want*dpr()/WH));if(w>800)sc=Math.max(1,Math.min(sc,Math.floor(w*dpr()/620)));W=Math.ceil(w*dpr()/sc);cv.width=W;cv.height=WH;cv.style.width=W*sc/dpr()+'px';cv.style.height=WH*sc/dpr()+'px';cam=Math.max(0,Math.min(640-W,cam))}
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function photo(e){ // front-page picture, printed in newspaper ink
+ const c=document.createElement('canvas');c.width=96;c.height=60;c.setAttribute('role','img');const p=c.getContext('2d'),[a,b]=e.who;
+ if(a){const[x,y]=at(a);p.drawImage(base,420+x-48,y-56,96,60,0,0,96,60);const o=document.createElement('canvas');o.width=96;o.height=60;const f=o.getContext('2d');f.translate(0,28);const bad=/miss|accus|blam|took|v\.|calls|laugh|demand|law|ban|part|search|Storm|aloud/.test(e.h),A2=b?6:32;portrait(f,a,null,bad?-1:1,A2);if(b)portrait(f,b,null,bad?-1:1,58,1);ink(p,1,0);ink(f,.62,1);p.drawImage(o,0,0)}
+ else{p.drawImage(base,420+330,UP-56,96,60,0,0,96,60);ink(p,1,0)}
+ c.setAttribute('aria-label',a?'Portrait of '+e.who.map(i=>PEOPLE[i].f).join(' and '):'The town square');return c}
+// four newsprint tones; faces are lifted so every skin tone prints clearly
+function ink(p,lift,face){const d=p.getImageData(0,0,96,60),q=d.data;for(let i=0;i<q.length;i+=4){if(!q[i+3])continue;const n=i/4,x=n%96,y=n/96|0,l=((q[i]*.3+q[i+1]*.59+q[i+2]*.11)/255)**lift+(face?0:(x+y)%2?.07:-.07),k=l>.78?[255,226,214]:l>.55?[222,168,160]:l>.32?[143,92,110]:[43,26,46];q[i]=k[0];q[i+1]=k[1];q[i+2]=k[2];q[i+3]=255}p.putImageData(d,0,0)}
+function ui(){
+ const P=S.papers[view],n=$('paper');n.replaceChildren();n.append(el('h2','','The Pebblewick Post'));
+ const d=el('div','date');d.append(el('span','','Day '+P.d),el('span','','Editor: Agnes Inkwell'),el('span','',{clear:'Clear skies',cloudy:'Cloudy',rain:'Rain',storm:'Storm. Hold on to your roof'}[P.wx]));n.append(d);
+ const[l,...r]=P.e,L=el('div','lead'),t=el('div');t.append(el('h3','',l.h),el('p','',l.b));const f=el('div');f.append(photo(l),el('i','',l.who.length?l.who.map(i=>PEOPLE[i].f).join(', left, and ')+(l.who.length>1?', right.':'.'):'The square, yesterday.'));L.append(t,f);n.append(L);
+ const q=el('div','rest');for(const e of r){const x=el('article');x.append(el('h3','',e.h),el('p','',e.b));q.append(x)}n.append(q);
+ const ad=el('div','ads');for(const a of P.ads)ad.append(el('p','',a));n.append(ad);
+ $('old').disabled=view<1;$('new').disabled=view>=S.papers.length-1;
+ for(const b of $('who').children)b.setAttribute('aria-pressed',b.dataset.i==sel);
+ const V=PEOPLE[sel],m=$('me');m.replaceChildren();const hd=el('div');hd.append(el('h3','',V.f),el('p','',cap(V.t)+' '+(S.off?.x==sel?`${V.job}, currently a ${HOBBIES[S.off.h][0]}`:V.job)+(spouse(S,sel)?`, married to ${PEOPLE[spouse(S,sel)].n}`:'')));m.append(hd);
+ const rel=el('div','rel');for(const[o,w]of[[best(S,sel),'Closest to'],[worst(S,sel),'Least fond of']]){const v=S.rel[sel][o],y=S.why[sel+'>'+o],x=el('div'),bar=el('div','meter'),i=el('i');i.style.cssText=v>0?`left:50%;width:${v/2}%;background:#7fe0a8`:`right:50%;width:${-v/2}%;background:#ff8a78`;bar.append(i);x.append(el('b','',`${w} ${PEOPLE[o].n}`),bar);if(y&&y.good==v>0)x.append(el('span','',`Because of ${y.t} (day ${y.d})`));rel.append(x)}m.append(rel);
+ if(S.crime){const b=S.crime.bel[sel];m.append(el('p','',b?`Believes ${PEOPLE[b].n} took ${wasOwn(S.crime.v)}. That may not be true.`:`Hasn’t shared an opinion about ${wasOwn(S.crime.v)}.`))}
+ const u=el('ul');for(const x of S.mem[sel].slice(0,4)){const li=el('li');li.append(el('b','','Day '+x.d),el('span','',x.t));u.append(li)}m.append(u);
+ const wait=7-(S.day-S.lastMail);$('post').disabled=!!S.mail||wait>0;if(S.mail)$('msg').textContent='Posted. See what happens in tomorrow’s paper.';else $('msg').textContent=wait>0?`You can send another in ${wait} ${wait==1?'day':'days'}.`:'';
+ for(const[b,v]of[['s0',0],['s1',1],['s4',4]])$(b).setAttribute('aria-pressed',speed==v);
+}
+function skip(n){const from=S.day;for(let i=0;i<n;i++)dayPasses(S);hour=step.h=8;view=S.papers.length-1;place(1);for(const i of IDS)A[i].e=null;ui();
+ $('away').textContent=n>1?`You missed days ${from+1} to ${from+n}. Use “Older paper” to catch up.`:'';$('paper').scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}
+$('next').onclick=()=>skip(1);$('week').onclick=()=>skip(7);
+for(const[b,v]of[['s0',0],['s1',1],['s4',4]])$(b).onclick=()=>{speed=v;ui()};
+$('old').onclick=()=>{view--;ui()};$('new').onclick=()=>{view++;ui()};
+const choose=i=>{sel=i;if(W<640)cam=Math.max(0,Math.min(640-W,A[i].x-W/2));ui()};
+for(const i of IDS){const b=el('button'),c=el('canvas');b.type='button';b.dataset.i=i;b.setAttribute('aria-label',PEOPLE[i].f);b.title=PEOPLE[i].f;c.width=c.height=32;portrait(c.getContext('2d'),i,null,1);b.append(c);b.onclick=()=>choose(i);$('who').append(b);for(const s of['to','about'])$(s).append(new Option(PEOPLE[i].f,i))}
+$('to').value='wick';$('about').value='sorrel';
+$('mail').onsubmit=e=>{e.preventDefault();const to=$('to').value,about=$('about').value;if(to==about){$('msg').textContent='Choose two different people.';return}S.mail={to,about,kind:$('kind').value};S.lastMail=S.day;ui()};
+let drag=null;cv.onpointerdown=e=>{drag={x:e.clientX,c:cam,m:0};cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!drag)return;const d=e.clientX-drag.x;if(Math.abs(d)>5)drag.m=1;if(W<640)cam=Math.max(0,Math.min(640-W,drag.c-d*dpr()/sc))};
+cv.onpointerup=e=>{if(drag&&!drag.m){const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)*dpr()/sc-ox,y=(e.clientY-b.top)*dpr()/sc;const h=IDS.filter(i=>!inside(A[i])&&Math.abs(A[i].x-x)<11&&y>A[i].y-24&&y<A[i].y+10).sort((p,q)=>Math.abs(A[p].x-x)-Math.abs(A[q].x-x))[0];if(h)choose(h)}drag=null};cv.onpointercancel=()=>drag=null;
+let last=0;function loop(t){const dt=Math.min(60,t-last)/1000;last=t;if(speed)step(dt*speed*10);draw(t);requestAnimationFrame(loop)}
+function start(d){if(d?.S){({S,hour,speed,sel,view,cam}=d)}else{S=newTown(197);for(let i=0;i<41;i++)dayPasses(S);view=S.papers.length-1}
+ size();place(1);if(W<640&&!d?.S)cam=Math.max(0,Math.min(640-W,A[sel].x-W/2));ui();const ro=new ResizeObserver(size);ro.observe($('stage'));requestAnimationFrame(loop)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,hour,speed,sel,view,cam}));hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pebblewick</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#583034;color:#FFF1D2;font:16px/1.4 "Segoe UI",sans-serif}
+#app{max-width:1152px;margin:auto}
+h1,h2,h3{font-family:Georgia,serif;margin:0}
+button{font:600 15px "Segoe UI",sans-serif;min-height:44px;padding:0 17px;background:#FFF1D2;color:#253950;border:2px solid #C99346;border-radius:3px;cursor:pointer}
+button.red{background:#AC3343;color:#FFF1D2}
+button:focus-visible,select:focus-visible{outline:3px solid #FFDC80;outline-offset:2px}
+header{min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 27px;background:#253950;border-bottom:3px solid #C99346}
+header h1{color:#FFDC80;font-size:28px;margin-right:auto}
+header nav{display:flex;gap:8px;margin-right:auto}
+header nav button{background:none;color:#FFF1D2;border-color:transparent}
+header nav button[aria-current]{background:#FFF1D2;color:#253950;border-color:#C99346}
+#day{color:#FFDC80;font-weight:700}
+#world{position:relative;overflow:hidden;aspect-ratio:1920/720}
+#world.full{aspect-ratio:16/9}
+#stage{position:absolute;left:0;top:0;width:100%;aspect-ratio:16/9;transform:translateY(-14.26%)}
+.full #stage{transform:none}
+canvas{display:block;width:100%;image-rendering:pixelated}
+#hits button{position:absolute;min-width:44px;min-height:44px;transform:translate(-50%,-100%);background:none;border:0;padding:0}
+#note{position:absolute;left:12px;bottom:12px;max-width:380px;padding:12px 16px;background:#191B35;border:3px solid #C99346}
+#note h3{color:#FFDC80}
+#desk{display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding:20px 32px}
+#photo{width:232px;background:#FFF1D2;padding:8px 8px 22px;transform:rotate(-3deg);border:0;min-height:0}
+#photo canvas,#pic{filter:sepia(.5) grayscale(1) contrast(1.1)}
+#lead{flex:1 1 300px}
+#lead .meta{color:#FFDC80;font-weight:700;font-size:13px;letter-spacing:.1em}
+#lead h2{font-size:28px;margin:4px 0 12px}
+#thought{flex:0 1 270px;border-left:2px solid #C99346;padding-left:20px}
+#thought img{width:66px;height:66px;float:left;margin-right:12px}
+#thought p{clear:both;font:italic 17px Georgia,serif}
+#paper{display:flex;flex-wrap:wrap;gap:24px;padding:20px 32px;align-items:flex-start}
+article{flex:1 1 600px;background:#FFD8CB;color:#291F2C;padding:20px 35px 40px;box-shadow:6px 6px 0 #291F2C;font-family:Georgia,serif}
+article header{all:unset;display:block;text-align:center;font-weight:700;font-size:clamp(28px,5vw,56px)}
+.rule{display:flex;justify-content:space-between;border-block:3px double;padding:4px 0;font:700 13px "Segoe UI";letter-spacing:.1em;margin-bottom:12px}
+article h2{font-size:clamp(28px,4vw,48px);line-height:1.1;margin-bottom:12px}
+.story{display:flex;flex-wrap:wrap;gap:20px}
+.story>p{flex:1 1 250px;margin:0;font-size:18px}
+figure{margin:0;flex:1 1 360px;font-style:italic;font-size:14px}
+figure canvas,figure img{width:100%}
+figure img{width:180px}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;border-block:3px double;margin-top:16px;padding:14px 0}
+#rail{flex:0 1 180px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+#dev{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end;padding:10px 27px;border-top:1px dashed #C99346;font-size:13px}
+#dev select{min-height:44px}
+#error{background:#AC3343;padding:10px 27px}
+[hidden]{display:none!important}
+.town #dev{display:none}
+.wall{overflow:hidden;background:#10364C}
+.wall header,.wall #desk,.wall #dev,.wall #hits,.wall #note,.wall #paper{display:none!important}
+.wall #app{max-width:none}
+.wall #world{position:fixed;inset:0;aspect-ratio:auto}
+.wall #stage{height:100%;aspect-ratio:auto;transform:none}
+.wall #scene{height:100%;object-fit:cover}
+.wall #error{position:fixed;z-index:1;right:20px;top:20px}
+</style>
+<div id="app">
+  <header>
+    <h1>Pebblewick</h1>
+    <nav><button id="navTown">Town</button><button id="navPost">The Post</button></nav>
+    <span id="day"></span>
+  </header>
+  <div id="error" role="alert" hidden></div>
+  <main id="town">
+    <div id="world">
+      <div id="stage"><canvas id="scene" width="1920" height="1080" aria-label="Pebblewick harbour"></canvas><div id="hits"></div></div>
+      <div id="note" role="status" hidden></div>
+    </div>
+    <div id="desk">
+      <button id="photo" aria-label="Open today's Post"><canvas width="580" height="164"></canvas></button>
+      <div id="lead"><div class="meta"></div><h2></h2><button class="red" id="read">Read today’s Post</button> <button id="full">Full view</button></div>
+      <div id="thought"><img alt=""><b></b><br><span></span><p></p></div>
+    </div>
+  </main>
+  <main id="paper" hidden>
+    <article></article>
+    <div id="rail">
+      <button id="prev">Previous issue</button><button id="next">Next issue</button>
+    </div>
+  </main>
+  <div id="dev">
+    Developer:
+    <label>Time of day <select id="hour"><option value="">Real clock</option><option value="7">Morning</option><option value="10">Work</option><option value="12">Lunch</option><option value="19">Evening</option><option value="23">Night</option></select></label>
+    <button id="nextDay">Next day</button>
+  </div>
+</div>
+<script src="../preview/sim.js"></script>
+<script src="layout.js"></script>
+<script src="town.js"></script>
+<script src="app.js"></script>
+</html>

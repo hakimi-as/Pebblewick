@@ -1,0 +1,26 @@
+I'm attaching the full brief for my project, Pebblewick: a tiny pixel town that lives on a Windows desktop and runs without the player. Please read the whole PDF and look at every picture before you answer.
+
+Your role: game designer, art director and comedy writer. Another AI, Claude, will write all the code from your design, so please don't write app code. I make the final decisions.
+
+Already decided:
+- The town runs by itself. The player can't control the villagers.
+- The player chooses where it lives: a strip above the taskbar, a normal window, or a live wallpaper. All three are the same town.
+- It works offline. The stories come from rules and written text, not from an AI service.
+
+Everything else can change, including the name, villagers, art style and features.
+
+Please work in stages, and wait for my reply after each one:
+
+Stage 1: Give me an honest review. What is strong, weak, missing or boring? Then give me at least 15 new ideas, choose your best 5, and answer the questions in the brief.
+
+Stage 2: After I choose, write the final feature list (version 1, later, never) and the art direction with exact colours.
+
+Stage 3: Design every screen listed under "What to send back". Make a picture of each one, plus a written layout with sizes, colours, exact button words and what each click does.
+
+Stage 4: Write the villagers, at least 40 new events in the brief's format, at least 60 small news stories, 40 adverts and the sound list.
+
+Stage 5: Put all the final decisions into one complete design document that I can give to Claude. Leave out rejected ideas, and don't shorten the events or newspaper text.
+
+Be specific, and be honest even if you think something should be cut. Keep the humour dry and warm. Don't copy characters or art from existing games.
+
+Start with Stage 1 now.

@@ -1,0 +1,69 @@
+{
+  "name": "pebblewick",
+  "productName": "Pebblewick",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pebblewick as a live wallpaper",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node ../app/town.test.js && electron . --smoke",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "koffi": "^3.5.1"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "pebblewick.town",
+    "productName": "Pebblewick",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "win32.js",
+      "smoke.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../app",
+        "to": "town/app",
+        "filter": [
+          "**/*",
+          "!*.test.js",
+          "!README.md",
+          "!screenshot.png"
+        ]
+      },
+      {
+        "from": "../preview/sim.js",
+        "to": "town/preview/sim.js"
+      }
+    ],
+    "asarUnpack": [
+      "**/*.node"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "../app/pebblewick.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Pebblewick",
+      "runAfterFinish": true,
+      "artifactName": "Pebblewick-Setup-${version}.exe"
+    },
+    "electronLanguages": [
+      "en-US"
+    ]
+  }
+}
