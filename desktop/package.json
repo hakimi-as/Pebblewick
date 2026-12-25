@@ -7,7 +7,7 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "test": "node ../app/town.test.js && electron . --smoke",
+    "test": "node ../app/town.test.js && node backup.test.js && electron . --smoke",
     "dist": "electron-builder --win nsis --x64"
   },
   "dependencies": {
@@ -26,6 +26,7 @@
     "files": [
       "main.js",
       "win32.js",
+      "backup.js",
       "smoke.js",
       "package.json"
     ],

@@ -15,13 +15,14 @@ module.exports = async (x) => {
     const inner = await js(x.wall, '[innerWidth * devicePixelRatio, innerHeight * devicePixelRatio].map(Math.round)');
     check('no border is left around the picture', Math.abs(inner[0] - a.width) <= 1 && Math.abs(inner[1] - a.height) <= 1, inner.join(' x '));
     await until(() => js(x.wall, "Boolean(localStorage.getItem('pebblewick.v1'))"));
+    check('the town is backed up', await until(() => fs.existsSync(path.join(x.app.getPath('userData'), 'backups', 'original.json'))), 'first save kept');
     check('only the scene shows', await js(x.wall, "['header', '#desk', '#dev', '#hits', '#error'].every((q) => !document.querySelector(q).offsetParent) && document.querySelector('#scene').getBoundingClientRect().width >= innerWidth"));
     const grab = "(() => { const c = document.querySelector('#scene').getContext('2d'); return [...c.getImageData(0, 900, 1920, 180).data].reduce((h, v) => (h * 31 + v) | 0, 7); })()";
     await js(x.wall, 'window.asleep = false'); const one = await js(x.wall, grab); await wait(700);
     const rate = await js(x.wall, 'new Promise((ok) => { let n = 0; const f = () => { n++; requestAnimationFrame(f); }; f(); setTimeout(() => ok(n), 1000); })');
     check('Windows really shows its frames (about 1 a second means it is not on screen)', rate > 20, rate + ' a second');
+    const cost = await js(x.wall, 'pebblewick.cost()'); check('a frame is cheap', cost < 25, cost.toFixed(1) + ' ms, 12 times a second');   // stays above the next line: a second pixel read moves the canvas off the graphics card
     check('the water moves', one !== await js(x.wall, grab)); await shot(x.wall, 'wall');
-    const cost = await js(x.wall, 'pebblewick.cost()'); check('a frame is cheap', cost < 25, cost.toFixed(1) + ' ms, 12 times a second');
     for (const [h, n] of [[10, 'wall-day'], [23, 'wall-night']]) { await js(x.wall, `document.querySelector('#hour').value = '${h === 10 ? 10 : 23}'; void 0`); await wait(2600); await shot(x.wall, n); }
     await js(x.wall, 'pebblewick.weather("rain")'); await wait(300); await shot(x.wall, 'wall-rain');
     const day = await js(x.wall, 'pebblewick.day()'); const t0 = Date.now(); await js(x.wall, 'window.asleep = false; pebblewick.ago(2)'); await until(async () => await js(x.wall, 'pebblewick.day()') >= day + 2, 4000); const took = Date.now() - t0;

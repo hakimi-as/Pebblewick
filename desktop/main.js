@@ -4,6 +4,7 @@
 const { app, BrowserWindow, Tray, Menu, screen, powerMonitor } = require('electron');
 const path = require('path');
 const win32 = require('./win32');
+const backup = require('./backup');
 
 const SMOKE = process.argv.includes('--smoke'), root = app.isPackaged ? path.join(process.resourcesPath, 'town') : path.join(__dirname, '..'), page = path.join(root, 'app/index.html'), icon = path.join(root, 'app/pebblewick.ico');
 if (SMOKE) app.setPath('userData', path.join(app.getPath('temp'), 'pebblewick-smoke-' + process.pid));
@@ -64,7 +65,19 @@ function menu() {
 }
 const login = () => ({ path: process.execPath, args: app.isPackaged ? [] : [`"${__dirname}"`] });
 
+/** Copies the town out of the page's storage: the first save for good, then the first of each day. */
+let kept = '';
+function keep() {
+  const day = new Date().toLocaleDateString('sv');
+  if (kept === day || !wall || wall.isDestroyed() || wall.webContents.isLoading()) return;
+  kept = day;
+  wall.webContents.executeJavaScript("localStorage.getItem('pebblewick.v1')")
+    .then((raw) => { if (!backup(path.join(app.getPath('userData'), 'backups'), raw, day)) kept = ''; })
+    .catch((e) => { kept = ''; console.error('backup failed', e); });
+}
+
 function check() {
+  keep();
   if (!wanted) return;
   if (wall && !wall.isDestroyed() && wall.isVisible() && !win32.IsWindow(parent)) { const w = wall; wall = null; w.destroy(); }
   if (!wall) return openWall();

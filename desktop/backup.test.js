@@ -1,0 +1,11 @@
+'use strict';
+const fs = require('fs'), os = require('os'), path = require('path'), assert = require('assert'), backup = require('./backup');
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pebble-')), town = (n) => JSON.stringify({ S: { papers: [n] }, actors: {} });
+for (const bad of [null, '', '{', '{}', '{"S":{"papers":[]},"actors":{}}']) assert.strictEqual(backup(dir, bad, '2026-01-01'), false);
+assert.strictEqual(fs.readdirSync(dir).length, 0);
+for (let i = 1; i <= 20; i++) assert.ok(backup(dir, town(i), '2026-01-' + String(i).padStart(2, '0')));
+backup(dir, town(99), '2026-01-20');
+assert.strictEqual(fs.readdirSync(dir).length, 15);
+assert.strictEqual(fs.readFileSync(path.join(dir, 'original.json'), 'utf8'), town(1));
+assert.strictEqual(fs.readFileSync(path.join(dir, '2026-01-20.json'), 'utf8'), town(20));
+fs.rmSync(dir, { recursive: true }); console.log('backup ok');
