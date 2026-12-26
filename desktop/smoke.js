@@ -16,6 +16,7 @@ module.exports = async (x) => {
     check('no border is left around the picture', Math.abs(inner[0] - a.width) <= 1 && Math.abs(inner[1] - a.height) <= 1, inner.join(' x '));
     await until(() => js(x.wall, "Boolean(localStorage.getItem('pebblewick.v1'))"));
     check('the town is backed up', await until(() => fs.existsSync(path.join(x.app.getPath('userData'), 'backups', 'original.json'))), 'first save kept');
+    check('the desktop app hears the weather and the paper', await until(() => x.news?.weather && x.news.title && Number(x.news.edition) > 0), JSON.stringify(x.news));
     check('only the scene shows', await js(x.wall, "['header', '#desk', '#dev', '#hits', '#error'].every((q) => !document.querySelector(q).offsetParent) && document.querySelector('#scene').getBoundingClientRect().width >= innerWidth"));
     const grab = "(() => { const c = document.querySelector('#scene').getContext('2d'); return [...c.getImageData(0, 900, 1920, 180).data].reduce((h, v) => (h * 31 + v) | 0, 7); })()";
     await js(x.wall, 'window.asleep = false'); const one = await js(x.wall, grab); await wait(700);

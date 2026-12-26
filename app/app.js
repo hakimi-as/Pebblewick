@@ -236,6 +236,8 @@ loaded.then(() => {
   morning(); desk(); screen('town'); fromHash(); addEventListener('hashchange', fromHash);
   if (view) window.pebblewick = { day: () => G.S.day, ago: n => { G.edition -= n; }, weather: w => { G.S.wx = w; }, // used by ../desktop/smoke.js
     cost: () => { const t = performance.now(); for (let i = 0; i < 20; i++) compose(ctx, liveView(performance.now() / 1000)); ctx.getImageData(0, 0, 1, 1); return (performance.now() - t) / 20; } };
+  let told = ''; // ../desktop passes this on to the Breakwater dock
+  const tell = phase => { const now = JSON.stringify({ phase: isNight(hourNow()) ? 'night' : phase == 'morning' ? 'sunrise' : phase == 'evening' ? 'sunset' : 'day', weather: G.S.wx, edition: String(G.edition), title: G.S.papers.at(-1).e[0].h }); if (now != told) dispatchEvent(new CustomEvent('pebblewick:world', { detail: told = now })); };
   const other = el('canvas'); other.width = 1920; other.height = 1080;
   let night, duskAt = -1e9; // the two backgrounds differ slightly, so cross-fade instead of cutting
   let last = performance.now(), drawn = 0, saved = last;
@@ -245,6 +247,7 @@ loaded.then(() => {
     morning();
     const dt = Math.min(.25, (now - last) / 1000); last = drawn = now;
     const phase = phaseAt(hourNow());
+    if (view == 'wall') tell(phase);
     for (const id of IDS) { step(G.S, G.actors[id], id, phase, dt, Math.random); if (reduced.matches) jump(G.actors[id]); }
     if (!$('#town').hidden) {
       const v = liveView(now / 1000), left = 1 - (now - duskAt) / 2000;
